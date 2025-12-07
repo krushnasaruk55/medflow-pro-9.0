@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MedFlow Pro</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: 0 8px 32px 0 rgba(148, 163, 184, 0.1);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-grad: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #bae6fd 100%);
+            background-size: 200% 200%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            position: relative;
+        }
+
+        /* Animated blobs */
+        body::before,
+        body::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 70%);
+            z-index: -1;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        body::before {
+            top: -100px;
+            left: -100px;
+        }
+
+        body::after {
+            bottom: -100px;
+            right: -100px;
+            animation-delay: 5s;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(20px, 40px);
+            }
+        }
+
+        .login-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05);
+            max-width: 450px;
+            width: 90%;
+            animation: scaleIn 0.3s ease-out;
+            position: relative;
+            z-index: 10;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        .login-logo span {
+            background: var(--accent-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 32px;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 6px;
+            border-radius: 16px;
+        }
+
+        .section-btn {
+            padding: 12px;
+            border: none;
+            background: transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .section-btn:hover {
+            color: #764ba2;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .section-btn.active {
+            background: white;
+            color: #764ba2;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group label {
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .password-input,
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 1rem;
+            border: 1px solid transparent;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 12px;
+            transition: all 0.2s;
+            color: var(--text-primary);
+        }
+
+        .password-input:focus,
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.9);
+            border-color: #8ec5fc;
+            box-shadow: 0 0 0 4px rgba(142, 197, 252, 0.3);
+        }
+
+        .btn-primary {
+            background: var(--accent-grad);
+            border: none;
+            font-weight: 600;
+            padding: 14px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(118, 75, 162, 0.3);
+            transition: all 0.2s;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(118, 75, 162, 0.4);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div style="position: absolute; top: 20px; right: 20px;">
+        <select id="languageSelect" class="language-selector" style="backdrop-filter: blur(10px);">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+            <option value="mr">मराठी</option>
+        </select>
+    </div>
+
+    <div class="login-container">
+        <div class="login-header">
+            <div class="login-logo">
+                <span>MedFlow</span> Pro
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.95rem; display:block;" data-i18n="login.subtitle">Hospital
+                Management System</p>
+        </div>
+
+        <form id="loginForm">
+            <div class="section-selector">
+                <button type="button" class="section-btn active" data-section="reception">
+                    📋<br><span data-i18n="nav.reception">Reception</span>
+                </button>
+                <button type="button" class="section-btn" data-section="doctor">
+                    🩺<br><span data-i18n="nav.doctor">Doctor</span>
+                </button>
+                <button type="button" class="section-btn" data-section="pharmacy">
+                    💊<br><span data-i18n="nav.pharmacy">Pharmacy</span>
+                </button>
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="login.accesscode">Monthly Access Code</label>
+                <input type="password" class="password-input" id="hospitalPassword" placeholder="XXXX-XXXX"
+                    autocomplete="off" required>
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="login.username">Username</label>
+                <input type="text" id="username" placeholder="Enter username" autocomplete="off"
+                    style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);"
+                    required data-i18n-target="placeholder" data-i18n="login.usernamePlaceholder">
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="login.password">Password</label>
+                <input type="password" id="password" placeholder="Enter password" autocomplete="off"
+                    style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 16px;"
+                    required data-i18n-target="placeholder" data-i18n="login.passwordPlaceholder">
+            </div>
+
+            <div id="errorMessage" class="error-message"
+                style="display: none; color: var(--danger); text-align: center; margin: 12px 0;"></div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 16px;" data-i18n="btn.access">
+                Access System
+            </button>
+        </form>
+
+        <div class="register-link">
+            <p style="color: var(--text-muted); font-size: 0.9rem;">
+                <span data-i18n="login.newhospital">New hospital?</span>
+                <a href="/register-hospital.html" style="color: var(--primary); font-weight: 600;"
+                    data-i18n="login.register">Register here</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/translations.js"></script>
+    <script src="js/i18n.js"></script>
+    <script>
+        let selectedSection = 'reception';
+
+        // Section selector
+        document.querySelectorAll('.section-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.section-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedSection = btn.dataset.section;
+            });
+        });
+
+        // Login form
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const hospitalPassword = document.getElementById('hospitalPassword').value.trim();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('errorMessage');
+
+            errorMsg.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include', // Important for session cookies
+                    body: JSON.stringify({
+                        hospitalPassword,
+                        username,
+                        userPassword: password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Store user info in sessionStorage
+                    sessionStorage.setItem('authenticated', 'true');
+                    sessionStorage.setItem('hospitalId', data.user.hospitalId);
+                    sessionStorage.setItem('username', data.user.username);
+                    sessionStorage.setItem('role', data.user.role);
+
+                    // Redirect based on section
+                    window.location.href = `${selectedSection}.html`;
+                } else {
+                    errorMsg.textContent = data.message || 'Invalid credentials';
+                    errorMsg.style.display = 'block';
+                }
+            } catch (error) {
+                errorMsg.textContent = 'Connection error. Please try again.';
+                errorMsg.style.display = 'block';
+            }
+        });
+    </script>
+
+</body>
+
+</html>
